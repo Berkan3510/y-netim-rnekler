@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Restoran Menü Yönetimi</title>
+</head>
+<body>
+    <script>
+        let menuYonetimi = {
+            yemekler: [],
+
+            // Yeni yemek ekleme
+            ekle: function(isim, fiyat, kategori) {
+                let varMi = this.yemekler.some(y => y.isim.toLowerCase() === isim.toLowerCase());
+                if (varMi) {
+                    console.log(isim + " adlı yemek zaten mevcut!");
+                    return;
+                }
+
+                this.yemekler.push({isim, fiyat, kategori});
+                console.log(isim + " adlı yemek menüye eklendi!");
+            },
+
+            // Yemekleri kategoriye göre listeleme
+            listeleKategoriyeGore: function(kategori) {
+                console.log("--- " + kategori + " kategorisindeki yemekler ---");
+                let filtreli = this.yemekler.filter(y => y.kategori.toLowerCase() === kategori.toLowerCase());
+                if (filtreli.length === 0) {
+                    console.log("Bu kategoride yemek bulunamadı.");
+                    return;
+                }
+
+                filtreli.forEach((y, i) => {
+                    console.log((i + 1) + ". " + y.isim + " - " + y.fiyat + " TL");
+                });
+            },
+
+            // Yemekleri fiyata göre sıralama (artan)
+            siralaFiyataGore: function() {
+                if (this.yemekler.length === 0) {
+                    console.log("Menüde yemek yok, sıralama yapılamaz.");
+                    return;
+                }
+                this.yemekler.sort((a, b) => a.fiyat - b.fiyat);
+                console.log("Yemekler fiyata göre (artan) sıralandı:");
+                this.yemekler.forEach((y, i) => {
+                    console.log((i + 1) + ". " + y.isim + " - " + y.fiyat + " TL (" + y.kategori + ")");
+                });
+            },
+
+            // Tüm yemekleri listeleme
+            listele: function() {
+                console.log("----- Menüdeki Tüm Yemekler -----");
+                if (this.yemekler.length === 0) {
+                    console.log("Henüz yemek eklenmemiş.");
+                    return;
+                }
+                this.yemekler.forEach((y, i) => {
+                    console.log((i + 1) + ". " + y.isim + " - " + y.fiyat + " TL (" + y.kategori + ")");
+                });
+            }
+        };
+
+        // Örnek kullanım
+        menuYonetimi.ekle("Mercimek Çorbası", 60, "Çorba");
+        menuYonetimi.ekle("İskender", 180, "Ana Yemek");
+        menuYonetimi.ekle("Künefe", 90, "Tatlı");
+        menuYonetimi.ekle("Tavuk Sote", 150, "Ana Yemek");
+        menuYonetimi.ekle("Mercimek Çorbası", 55, "Çorba"); // Aynı isimde olduğundan eklenmez
+
+        menuYonetimi.listele();
+
+        menuYonetimi.listeleKategoriyeGore("Ana Yemek");
+
+        menuYonetimi.siralaFiyataGore();
+    </script>
+</body>
+</html>

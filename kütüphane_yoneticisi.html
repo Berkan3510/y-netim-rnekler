@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kütüphane Yönetimi</title>
+</head>
+<body>
+    <script>
+        let kutuphaneYonetimi = {
+            kitaplar: [],
+
+            // Kitap Ekleme
+            ekle: function(adi, yazari, yayinYili) {
+                this.kitaplar.push({ adi, yazari, yayinYili });
+                console.log(adi + " adlı kitap eklendi.");
+            },
+
+            // Kitapları Listeleme
+            listele: function() {
+                console.log("----- Kütüphanedeki kitaplar -----");
+                if (this.kitaplar.length === 0) {
+                    console.log("Henüz kitap yok");
+                    return;
+                }
+                this.kitaplar.forEach((k, i) => {
+                    console.log((i + 1) + ". " + k.adi + " - " + k.yazari + " (" + k.yayinYili + ")");
+                });
+            },
+
+            // Kitap Arama (adıyla)
+            ara: function(kitapAdi) {
+                let sonuc = this.kitaplar.find(k => k.adi.toLowerCase() === kitapAdi.toLowerCase());
+                if (sonuc) {
+                    console.log("Kitap bulundu: " + sonuc.adi + " - " + sonuc.yazari + " (" + sonuc.yayinYili + ")");
+                } else {
+                    console.log(kitapAdi + " adlı kitap bulunamadı.");
+                }
+            },
+
+            // Kitapları Yayın Yılına Göre Sıralama
+            sirala: function() {
+                this.kitaplar.sort((a, b) => a.yayinYili - b.yayinYili);
+                console.log("Kitaplar yayın yılına göre sıralandı.");
+                this.listele();
+            }
+        };
+
+        // Örnek kullanım
+        kutuphaneYonetimi.ekle("Suç ve Ceza", "Dostoyevski", 1866);
+        kutuphaneYonetimi.ekle("Kürk Mantolu Madonna", "Sabahattin Ali", 1943);
+        kutuphaneYonetimi.ekle("1984", "George Orwell", 1949);
+
+        kutuphaneYonetimi.listele();
+        kutuphaneYonetimi.ara("1984");
+        kutuphaneYonetimi.sirala();
+    </script>
+</body>
+</html>

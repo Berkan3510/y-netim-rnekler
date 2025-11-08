@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kullanıcı Yönetim Sistemi</title>
+</head>
+<body>
+    <h2>Kullanıcı Yönetim sistemi</h2>
+
+    <script>
+        let sosyalMedyaYonetimi = {
+            kullanicilar: [],
+
+            //Yeni kullanıcı ekleme
+            ekle: function(kullaniciAdi, email, takipciSayisi) {
+                let varMi = this.kullanicilar.some(k => k.email.toLowerCase() === email.toLowerCase());
+                if (varMi) {
+                    console.log(email + "adresiyle zaten bir kullanıcı var!");
+                    return;
+                }
+                this.kullanicilar.push({kullaniciAdi, email, takipciSayisi });
+                console.log(kullaniciAdi + "adlı kullanıcı sisteme eklendi.");
+            },
+
+            //kulanıcıları listeleme
+            listele: function() {
+                console.log("--- Kullanıcı listesi ---");
+                if (this.kullanicilar.length === 0) {
+                    console.log("Henüz kullanıcı yok.");
+                    return;
+                }
+                this.kullanicilar.forEach((k, i) => {
+                    console.log((i + 1) + "." + k.kullaniciAdi + " |" + k.email + "| takipçi: " + k.takipciSayisi);
+
+                });
+            },
+            //takipçi sayısına göre sıralama
+            siralaTakipciyeGore: function(){
+                if (this.kullanicilar.length === 0) {
+                    console.log("sıralancak bir kullanıcı yok.");
+                    return;
+                }
+                this.kullanicilar.sort((a, b) => b.takipciSayisi - a.takipciSayisi);
+                console.log("Kullancılar takipçi sayısına göre sıralandı(azalan).");
+                this.listele();
+            },
+
+            //email adresine göre kullanıcı silme
+            sil: function(email) {
+                let index = this.kullanicilar.findIndex(k => k.email.toLowerCase() === email.toLowerCase());
+                if (index === -1) {
+                    console.log(email + "adresine sahip kullanıcı bulunamadı.");
+                    return;
+                }
+
+                let silinen = this.kullanicilar.splice(index, 1) [0];
+                console.log(silinen.kullaniciAdi + "adlı kullanıcı silindi.");
+            }
+        
+        };
+
+        //örnek kullanım 
+        sosyalMedyaYonetimi.ekle("ahmet123", "ahmet@example.com", 250);
+        sosyalMedyaYonetimi.ekle("melisa_kk", "melisa@example.com", 4200);
+        sosyalMedyaYonetimi.ekle("barisdev", "baris@example.com", 1750);
+        sosyalMedyaYonetimi.ekle("melisa_kk", "melisa@example.com", 3000);
+
+        sosyalMedyaYonetimi.listele();
+
+        sosyalMedyaYonetimi.siralaTakipciyeGore();
+
+        sosyalMedyaYonetimi.sil("baris@example.com");
+        sosyalMedyaYonetimi.listele();
+    </script>
+</body>
+</html>

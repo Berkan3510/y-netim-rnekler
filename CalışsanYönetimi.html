@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h2>Çalışan Yönetim Sistemi</h2>
+
+    <script>
+        let calisanYonetimi = {
+            calisanlar : [],
+
+            //Yeni çalışan ekleme
+            ekle: function(ad, soyad, pozisyon, maas) {
+                this.calisamlar.push({ad: ad, soyad, pozisyon:pozisyon, maas:maas});
+                console.log(ad + soyad + "sisteme eklendi");
+            },
+
+            //çalışanları listele
+            listele: function(){
+                console.log("---Çalışanlar---");
+                if (this.calisanlar.length === 0) {
+                    console.log("Henüz çalışan yok.");
+                    return;
+                }
+
+                this.calisanlar.forEach((c, i) =>{
+                    console.log((i+1) + "."+ c.ad + c.soyad + "pozisyon:" + c.pozisyon + "maas: ")+ c.maas
+                });
+            },
+
+            //pozisyona göre filtreleme
+            filtrele: function(pozisyon) {
+                console.log("---" + pozisyon + "pozisyonundaki çalışanlar");
+                let sonuc = this.calişanlar.filter(function(c){
+                    returnc.pozisyon.toLowerCase === pozisyon.toLowerCase();
+                });
+                if (sonuc.length > 0) {
+                    sonuc.forEach(function(c){
+                        console.log(c.ad + " " + c.soyad + " - " + c.maas + "TL");
+                    });
+                }else{
+                    console.log("Bu pozisyonda çalışan bulunamadı.")
+                }
+            },
+
+            //toplam maaş hesaplaması
+            toplamMaas: function() {
+                let toplam = this.calisanlar.reduce(function(toplamMaas, calisan) {
+                    return toplamMaas + calisan.maas;
+                }, 0);
+                console.log("Tüm maaşların toplam maaşı: " + toplam + "TL");
+            }
+        }
+
+        
+        //Örnek kullanım
+        calisanYonetimi.ekle("Ahmet", "Yılmaz", "Yazılım Uzmanı", 30000);
+        calisanYonetimi.ekle("Ayşe", "Demir", "Tasarımcı", 25000);
+        calisanYonetimi.ekle("Mehmet", "kara", "Yazılım müh.", 60000);
+
+        calisanYonetimi.listele();
+        calisanYonetimi.filtrele("Yazılım Uzmanı");
+        calisanYonetimi.toplamMaas();
+    </script>
+</body>
+</html>
